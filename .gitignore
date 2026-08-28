@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.env
+data/raw/
+data/degraded/
+*.tmp
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

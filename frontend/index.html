@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionGuard AI</title>
+
+<link rel="stylesheet" href="/frontend/style.css"></head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+
+            <div>
+                <h1>VisionGuard AI</h1>
+                <p>AI-Powered Image Quality & Defect Detection</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            API Online
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Upload Section -->
+
+        <section class="upload-section">
+
+            <div class="section-title">
+                <h2>Analyze Your Image</h2>
+
+                <p>
+                    Upload a JPG or PNG image to evaluate its visual quality.
+                </p>
+            </div>
+
+
+            <div
+                class="upload-box"
+                id="uploadBox"
+            >
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h3>Upload an Image</h3>
+
+                <p>
+                    Drag & drop your image here or choose a file
+                </p>
+
+                <label
+                    for="imageInput"
+                    class="choose-btn"
+                >
+                    Choose Image
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png"
+                    hidden
+                >
+
+                <p
+                    class="file-name"
+                    id="fileName"
+                >
+                    No file selected
+                </p>
+
+            </div>
+
+
+            <div
+                class="preview-container"
+                id="previewContainer"
+                hidden
+            >
+
+                <img
+                    id="previewImage"
+                    alt="Selected image preview"
+                >
+
+            </div>
+
+
+            <button
+                class="analyze-btn"
+                id="analyzeBtn"
+                disabled
+            >
+                🔍 Analyze Image
+            </button>
+
+
+            <div
+                class="loading"
+                id="loading"
+                hidden
+            >
+                <div class="spinner"></div>
+
+                <p>
+                    AI is analyzing your image...
+                </p>
+            </div>
+
+
+            <div
+                class="error-message"
+                id="errorMessage"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- Result Section -->
+
+        <section
+            class="results-section"
+            id="resultsSection"
+            hidden
+        >
+
+            <div class="section-title">
+                <h2>Analysis Result</h2>
+
+                <p>
+                    AI-powered assessment of your image
+                </p>
+            </div>
+
+
+            <!-- Score -->
+
+            <div class="result-grid">
+
+                <div class="score-card">
+
+                    <h3>Quality Score</h3>
+
+                    <div
+                        class="score"
+                        id="qualityScore"
+                    >
+                        0
+                    </div>
+
+                    <div class="score-label">
+                        <span id="qualityLabel">
+                            -
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- Prediction -->
+
+                <div class="prediction-card">
+
+                    <h3>AI Prediction</h3>
+
+                    <div
+                        class="prediction-label"
+                        id="predictionLabel"
+                    >
+                        -
+                    </div>
+
+                    <div class="confidence">
+                        Confidence:
+                        <strong id="predictionConfidence">
+                            -
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Issues -->
+
+            <div class="card">
+
+                <h3>⚠️ Detected Issues</h3>
+
+                <div
+                    id="issuesContainer"
+                    class="issues-container"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- Image Statistics -->
+
+            <div class="card">
+
+                <h3>📊 Image Statistics</h3>
+
+                <div
+                    class="statistics-grid"
+                    id="statisticsContainer"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- Model Probabilities -->
+
+            <div class="card">
+
+                <h3>🤖 Model Probabilities</h3>
+
+                <div
+                    id="probabilitiesContainer"
+                    class="probabilities-container"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- History -->
+
+        <section class="history-section">
+
+            <div class="section-title history-header">
+
+                <div>
+                    <h2>Analysis History</h2>
+
+                    <p>
+                        Previously analyzed images
+                    </p>
+                </div>
+
+                <button
+                    class="refresh-btn"
+                    id="refreshHistory"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                class="history-container"
+                id="historyContainer"
+            >
+
+                <div class="history-loading">
+                    Loading history...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            VisionGuard AI • Computer Vision & Machine Learning
+        </p>
+
+        <p>
+            Random Forest + OpenCV
+        </p>
+
+    </footer>
+
+
+<script src="/frontend/script.js"></script>
+</body>
+</html>
